@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#20252d">
+<meta name="description" content="Chess Assistant – Stockfish elemzés, Creative Mode és Practice Mode. Teljesen offline működik.">
+<title>Chess Assistant</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>CHESS ASSISTANT</h1>
+  <p class="subtitle">Asszisztens • Creative Mode • Practice Mode</p>
+</header>
+
+<section class="controls card">
+  <label>Saját szín:
+    <select id="colorSel">
+      <option value="w">Fehér</option>
+      <option value="b">Fekete</option>
+    </select>
+  </label>
+  <label>Mód:
+    <select id="modeSel">
+      <option value="assistant">Asszisztens</option>
+      <option value="creative">Creative Mode</option>
+      <option value="practice">Practice Mode</option>
+    </select>
+  </label>
+  <div class="btn-row">
+    <button id="undoBtn" type="button">Visszavonás</button>
+    <button id="newBtn" type="button">Új játszma</button>
+    <button id="refreshBtn" type="button">Ajánlás frissítése</button>
+  </div>
+</section>
+
+<main>
+  <div id="boardWrap">
+    <div id="board" role="grid" aria-label="Sakktábla"></div>
+    <svg id="arrows" viewBox="0 0 800 800" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <marker id="arrGreen" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L8,3 L0,6 Z" fill="#70b94c"></path>
+        </marker>
+        <marker id="arrOrange" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L8,3 L0,6 Z" fill="#e0a83c"></path>
+        </marker>
+      </defs>
+      <g id="arrowLines"></g>
+    </svg>
+  </div>
+
+  <p id="status" class="status">Stockfish csatlakoztatása…</p>
+
+  <section class="card">
+    <h2 id="suggestionTitle">AJÁNLOTT LÉPÉS</h2>
+    <div id="suggestion" class="fixed-text">Stockfish csatlakoztatása…</div>
+  </section>
+
+  <section class="card" id="settingsCard">
+    <h2>MÓD BEÁLLÍTÁSOK</h2>
+    <div class="row" id="creativeTurnRow">
+      <label>Következő (Creative):
+        <select id="turnSel">
+          <option value="w">Fehér</option>
+          <option value="b">Fekete</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label for="skillRange">Stockfish nehézségi szint (Practice):</label>
+      <input id="skillRange" type="range" min="0" max="20" step="1" value="11">
+      <div id="difficultyLabel" class="diff-label">Szint 11/20 — Középhaladó (~1600 Elo)</div>
+    </div>
+    <label class="check"><input type="checkbox" id="coachChk" checked> Edzői visszajelzés és tanítás (Practice)</label>
+    <label class="check"><input type="checkbox" id="hintChk" checked> Zöld lépésajánlás mutatása</label>
+    <div class="btn-row">
+      <button id="hintBtn" type="button">Tipp kérése</button>
+      <button id="assessmentBtn" type="button">Készségértékelés</button>
+    </div>
+  </section>
+
+  <section class="card" id="paletteCard">
+    <h2>EXTRA FIGURA FELHELYEZÉS (Creative)</h2>
+    <div class="row palette-row">
+      <select id="placementColorSel">
+        <option value="w">Fehér</option>
+        <option value="b">Fekete</option>
+      </select>
+      <span id="paletteButtons"></span>
+    </div>
+    <p class="hint-text">Kattints egy figurára fent, majd a táblán a célmezőre a felhelyezéshez.</p>
+  </section>
+
+  <section class="card tabs-card">
+    <div class="tabs" role="tablist">
+      <button type="button" id="tabMovesBtn" class="tab active">Lépéselőzmény</button>
+      <button type="button" id="tabCoachBtn" class="tab">Edző és értékelés</button>
+    </div>
+    <div id="tabMoves" class="tab-panel">
+      <ol id="history"></ol>
+    </div>
+    <div id="tabCoach" class="tab-panel hidden">
+      <div id="coachLog" class="coach-log"></div>
+      <p class="hint-text">Kérdezz a Stockfish edzőtől – pl. „Miért ezt a lépést ajánlod?”</p>
+      <form id="chatForm" class="chat-row">
+        <input id="chatInput" type="text" placeholder="Írj üzenetet a Stockfish edzőnek…" autocomplete="off">
+        <button id="chatBtn" type="submit">Kérdezz</button>
+      </form>
+    </div>
+  </section>
+
+  <p id="engineStatus" class="engine-status">Stockfish: csatlakoztatása…</p>
+  <p id="modeNote" class="engine-status">Asszisztens mód – szabályos sakk-lépések, Stockfish-ajánlással</p>
+</main>
+
+<div id="promoModal" class="modal hidden" role="dialog" aria-label="Gyalogátváltozás">
+  <div class="modal-card">
+    <p class="modal-title" id="promoTitle">A gyalog az utolsó sorba ért. Mivé változzon?</p>
+    <div id="promoButtons" class="btn-row center"></div>
+    <button id="promoCancel" type="button" class="btn-secondary">Mégse</button>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

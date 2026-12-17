@@ -1,0 +1,8 @@
+{
+  "appId": "hu.chessassistant.app",
+  "appName": "Chess Assistant",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  }
+}

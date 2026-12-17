@@ -1,0 +1,7 @@
+﻿*.apk
+*.exe
+*.wasm
+*.so
+build/
+.dart_tool/
+__pycache__/

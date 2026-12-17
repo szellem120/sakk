@@ -1,0 +1,14 @@
+{
+  "name": "Chess Assistant",
+  "short_name": "Sakk",
+  "description": "Stockfish elemzés, Creative Mode és Practice Mode – teljesen offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#20252d",
+  "theme_color": "#20252d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
